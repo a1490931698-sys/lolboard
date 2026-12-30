@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f1419">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>LOL 战绩</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="bar">
+  <div class="r1">
+    <select id="acct"></select>
+    <button id="champBtn" class="pbtn">英雄</button>
+    <button id="syncBtn" class="pbtn ic" title="在线同步">⟳</button>
+  </div>
+  <div class="r2" id="modes"></div>
+</div>
+
+<div id="syncer">
+  <div class="hd">
+    <span class="ti">在线同步</span>
+    <span id="syncClose" class="cl">×</span>
+  </div>
+  <div class="bd">
+    <div class="lbl">数据地址</div>
+    <input id="syncUrl" type="url" inputmode="url" autocomplete="off"
+           placeholder="https://你的用户名.github.io/lolboard/">
+    <div class="hint2">填托管地址（GitHub Pages / 对象存储都行），要从 http:// 或 https:// 开头。
+地址留空就用 App 内置的那份数据。</div>
+    <div class="row">
+      <button id="syncSave" class="btn p">保存</button>
+      <button id="syncNow" class="btn">检查更新</button>
+    </div>
+    <div id="syncMsg" class="msg"></div>
+    <div id="syncVer" class="ver"></div>
+    <div class="hint2">换了数据后会自动刷新页面。更新速度取决于网速，一个账号的包最大约 12MB。</div>
+  </div>
+</div>
+
+<div id="picker">
+  <div class="hd">
+    <input id="pkSearch" type="search" placeholder="搜英雄名" autocomplete="off">
+    <span id="pkClose" class="cl">×</span>
+  </div>
+  <div class="bd" id="pkList"></div>
+</div>
+
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div id="count" class="hint"></div>
+  <div id="sortwrap"></div>
+  <div id="view"></div>
+</main>
+
+<nav id="tabs">
+  <button class="on" data-tab="list"><i>▤</i>对局</button>
+  <button data-tab="champ"><i>⚔</i>英雄</button>
+  <button data-tab="ally"><i>☷</i>队友</button>
+  <button data-tab="score"><i>★</i>评分</button>
+  <button data-tab="classic"><i>☰</i>经典</button>
+</nav>
+
+<div id="sheet">
+  <div class="hd">
+    <h2 id="sheetTitle"></h2>
+    <span id="sheetClose" class="cl">✕</span>
+  </div>
+  <div class="hd" style="padding-top:0;padding-bottom:10px;border:0">
+    <span id="sheetMeta" style="font-size:11.5px;color:var(--dim)"></span>
+  </div>
+  <div class="bd" id="sheetBody"></div>
+</div>
+
+<script src="assets.js"></script>
+<script src="roles.js"></script>
+<script src="pool.js"></script>
+<script src="build.js"></script>
+<script src="accounts.js"></script>
+<script src="heroall.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
